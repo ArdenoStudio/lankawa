@@ -73,6 +73,9 @@ export default function Error({
           >
             Try again
           </button>
+          {/* Plain anchor on purpose: an error boundary must not depend on
+            the router it just failed to render. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a
             href="/en"
             style={{

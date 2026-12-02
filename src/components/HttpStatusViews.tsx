@@ -44,6 +44,9 @@ export function NotFoundView() {
         This page doesn&rsquo;t exist — or the data behind it hasn&rsquo;t been
         published yet.
       </p>
+      {/* Deliberately a plain anchor: this view is also used by
+          global-not-found, which bypasses the app's routing pipeline. */}
+      {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
       <a
         href="/en"
         style={{
