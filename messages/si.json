@@ -48,7 +48,8 @@
     "dataSaver": "Data Saver",
     "dataSaverOn": "On",
     "dataSaverOff": "Off",
-    "dataSaverToggle": "Data Saver mode මාරු කරන්න"
+    "dataSaverToggle": "Data Saver mode මාරු කරන්න",
+    "market": "වෙළඳපොළ"
   },
   "home": {
     "eyebrow": "ශ්‍රී ලංකාවේ සිවිල් වේදිකාව",
@@ -1178,7 +1179,10 @@
     "sourceCol": "මූලාශ්‍රය",
     "tierCol": "තත්ත්වය",
     "checkedCol": "අවසන් පරීක්ෂාව",
-    "noteCol": "සටහන"
+    "noteCol": "සටහන",
+    "asOf": "{date} වන විට",
+    "noTimestamp": "වේලාව නොමැත",
+    "provenance": "මූලාශ්‍රය"
   },
   "citation": {
     "label": "උපුටනය",
@@ -1732,7 +1736,7 @@
   },
   "vehicles": {
     "title": "Vehicle Market Pulse",
-    "subtitle": "Used vehicle listing medians, popular makes, and district price bands from the AutoLens LK partner API.",
+    "subtitle": "මධ්‍ය ඉල්ලුම් මිල, ජනප්‍රිය වෙළඳ නාම සහ දිස්ත්‍රික්ක මිල පටි, දෛනිකව යාවත්කාලීන වේ.",
     "asOf": "As of {date}",
     "totalListings": "National listings",
     "avgPrice": "Average price",
@@ -2410,5 +2414,32 @@
       "empty": "මේ මොහොතේ සැසඳුම් දත්ත නොමැත.",
       "worldAvg": "ලෝක සාමාන්‍යය {avg} USD/L · ශ්‍රී ලංකාව {delta}"
     }
+  },
+  "market": {
+    "title": "වාහන, ඉඩම් සහ ඉන්ධන එකම වෙළඳපොළ දසුනක",
+    "subtitle": "භාවිත වාහනවල ඉල්ලුම් මිල, ආකෘතිගත ඉඩම් මිල පටි සහ දැනට ඉන්ධන මිල, දිස්ත්‍රික්කය අනුව.",
+    "vehicleListings": "දැන්වූ භාවිත වාහන",
+    "vehicleAverage": "සාමාන්‍ය ඉල්ලුම් මිල",
+    "landPerPerch": "පර්චසයකට ඉඩම් මිල",
+    "petrol92": "පෙට්‍රල් 92",
+    "asOf": "{date} වන විට",
+    "modelledBands": "ආකෘතිගත දිස්ත්‍රික්ක පටි, සජීවී දැන්වීම් නොවේ",
+    "unavailable": "නොමැත",
+    "indexPeriod": "{period} සඳහා දර්ශකය {value}",
+    "tableTitle": "දිස්ත්‍රික්ක වෙළඳපොළ වගුව",
+    "tableSubtitle": "භාවිත වාහනයක මධ්‍ය ඉල්ලුම් මිල, පර්චසයකට ආකෘතිගත ඉඩම් මිල, සහ එම මිලට මධ්‍ය වාහනයකින් මිලදී ගත හැකි පර්චස් ගණන.",
+    "district": "දිස්ත්‍රික්කය",
+    "vehicleMedian": "වාහන මධ්‍යය",
+    "listings": "දැන්වීම්",
+    "perchesPerVehicle": "වාහනයකට පර්චස්",
+    "sourcesNote": "වාහන සංඛ්‍යා ලබාගත්තේ",
+    "goVehicles": "වාහන",
+    "goProperty": "දේපළ",
+    "goFuel": "ඉන්ධන",
+    "indexTitle": "භාවිත වාහන මිල දර්ශකය",
+    "indexSubtitle": "සමාන මාදිලි සඳහා ඉල්ලුම් මිල, ස්ථිර මූලික මාසයකට සාපේක්ෂව. මිල වෙනස පමණක් පෙන්වයි. ඉල්ලුම් මිල මිස තහවුරු කළ විකුණුම් නොවේ.",
+    "indexSeries": "දර්ශකය",
+    "indexAria": "මෑත මාසවල භාවිත වාහන ඉල්ලුම් මිල දර්ශකය",
+    "indexBase": "මූලික කාලය {base} = 100."
   }
 }

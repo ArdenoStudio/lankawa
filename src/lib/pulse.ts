@@ -9,7 +9,12 @@ import {
 } from "./integrations/cse";
 import { getEnvironmentData } from "./integrations/aqi";
 import { buildNewsPulseMetric, fetchNewsPulse } from "./integrations/news";
-import { fetchOctanePrices, pickCpcPrice } from "./integrations/octane";
+import { fetchMarketFxSnapshot } from "./integrations/market-fx";
+import {
+  fetchOctanePrices,
+  fuelPriceFreshnessTier,
+  pickCpcPrice,
+} from "./integrations/octane";
 import { buildPowerPulseMetric } from "./integrations/power";
 import { getPropertyData } from "./integrations/propertylk";
 import { getVehicleData } from "./integrations/vehicle";
@@ -43,7 +48,12 @@ async function buildFuelMetrics(checkedAt: string): Promise<{
     const petrol92 = pickCpcPrice(data.prices, "petrol_92");
     const diesel = pickCpcPrice(data.prices, "auto_diesel");
     const observedAt = petrol92?.recorded_at ?? diesel?.recorded_at ?? null;
-    const tier = computeFreshnessTier(observedAt, source.cadenceMinutes);
+    // A bundled historical snapshot is "seed", not "down": the live feed
+    // stopped, the data itself did not.
+    const reference = petrol92 ?? diesel;
+    const tier = reference
+      ? fuelPriceFreshnessTier(reference, source.cadenceMinutes)
+      : computeFreshnessTier(observedAt, source.cadenceMinutes);
 
     const metrics: PulseMetric[] = [];
     if (petrol92) {
@@ -235,6 +245,40 @@ async function buildFxMetric(checkedAt: string): Promise<{
       },
     };
   } catch (error) {
+    // CBSL's FX endpoint is behind a WAF that blocks server-side posts, so the
+    // official feed fails often. Prefer a dated market rate over a months-old
+    // constant, and label it as a market rate rather than a CBSL fixing.
+    const market = await fetchMarketFxSnapshot().catch(() => null);
+    if (market) {
+      const marketTier = computeFreshnessTier(
+        market.asOf,
+        source.cadenceMinutes,
+      );
+      return {
+        metric: {
+          id: "usd_lkr",
+          label: "USD / LKR",
+          value: market.usdLkr.toFixed(2),
+          unit: "LKR",
+          observedAt: market.asOf,
+          tier: marketTier,
+          sourceId: market.sourceId,
+          provenancePath: getSourceProvenancePath(market.sourceId),
+          note: "Market rate — CBSL fixings unavailable",
+        },
+        health: {
+          id: source.id,
+          name: source.name,
+          category: source.category,
+          tier: marketTier,
+          lastSuccessAt: market.asOf,
+          lastCheckedAt: checkedAt,
+          error: "CBSL unavailable — serving market rate",
+          provenancePath: getSourceProvenancePath(source.id),
+        },
+      };
+    }
+
     const tier = computeFreshnessTier(FX_FALLBACK_DATE, source.cadenceMinutes);
 
     return {

@@ -25,6 +25,7 @@ const moreLinks = [
   { href: "/budget", key: "budget" },
   { href: "/property", key: "property" },
   { href: "/vehicles", key: "vehicles" },
+  { href: "/market", key: "market" },
   { href: "/food", key: "food" },
   { href: "/transport", key: "transport" },
   { href: "/cost-of-living", key: "costOfLiving" },

@@ -479,6 +479,28 @@ export interface VehicleDistrictPrice {
   topModel: string;
 }
 
+export interface VehiclePriceIndexPoint {
+  period: string;
+  indexValue: number;
+  momChangePct: number | null;
+  listingCount: number;
+}
+
+export interface VehicleTrendPoint {
+  year: number;
+  month: number;
+  medianPriceLkr: number;
+  listingCount: number;
+}
+
+export interface VehicleDistrictVelocity {
+  slug: string;
+  districtName: string;
+  listingCount: number;
+  new7dCount: number;
+  velocityScore: number;
+}
+
 export interface VehicleSnapshot {
   sourceId: string;
   sourceName: string;
@@ -489,6 +511,15 @@ export interface VehicleSnapshot {
   sourceCount: number;
   popularMakes: VehicleMakeStat[];
   districts: VehicleDistrictPrice[];
+  /** Mix-adjusted asking-price index, base 100 at the first published period. */
+  priceIndex?: VehiclePriceIndexPoint[];
+  priceIndexBase?: string;
+  /** Monthly median asking price across the whole market. */
+  trends?: VehicleTrendPoint[];
+  /** Share of listings first seen in the last seven days, by district. */
+  velocity?: VehicleDistrictVelocity[];
+  /** Listings added in the last seven days, whole market. */
+  listingsThisWeek?: number;
 }
 
 export interface FoodItemPrice {

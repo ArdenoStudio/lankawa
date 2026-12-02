@@ -16,15 +16,15 @@ export const SOURCES: SourceDefinition[] = [
   },
   {
     id: "octane_fuel",
-    name: "Octane Fuel API",
+    name: "CPC fuel price revisions",
     category: "transport",
-    url: "https://octane-api.fly.dev",
+    url: "https://ceypetco.gov.lk/historical-prices/",
     cadenceMinutes: 10080,
     adapter: "partner",
     description:
-      "Weekly CPC fuel price updates for petrol and diesel across Sri Lanka.",
+      "Ceylon Petroleum Corporation pump price revisions for five fuels, from March 1990 to the most recent revision on record.",
     methodology:
-      "Lankawa ingests partner fuel price records on a weekly cadence. Prices are normalized to LKR per litre for petrol 92 and auto diesel, tagged with the observation timestamp, and surfaced on the home pulse and economy pages.",
+      "The full CPC revision history is bundled with the application: five fuels, every revision date from 1990 onward, with price steps and deltas. A live partner feed is used only when its newest revision is strictly newer than the bundled history, so a stalled upstream can never pass an old price off as current. Bundled prices are labelled as seed data rather than fresh, because the feed that would confirm them daily is no longer running.",
     metrics: ["fuel_petrol_92", "fuel_diesel"],
   },
   {
@@ -577,6 +577,32 @@ export const SOURCES: SourceDefinition[] = [
     methodology:
       "Static seed aligned with AutoLens LK market snapshots. Used when the live Vehicle Platform API is unavailable.",
     metrics: ["vehicle_median_price", "vehicle_listings"],
+  },
+  {
+    id: "motormila_snapshot",
+    name: "Motormila used-vehicle index",
+    category: "transport",
+    url: "https://pub-f15911ef9a914db9a44e1fd6b47dfe4e.r2.dev/snapshots/latest/manifest.json",
+    cadenceMinutes: 1440,
+    adapter: "partner",
+    description:
+      "Daily static snapshot of Sri Lankan used-vehicle asking prices across twelve classified marketplaces, published as JSON on a public CDN.",
+    methodology:
+      "Motormila scrapes twelve marketplaces, deduplicates listings across sites, and republishes aggregates as a versioned JSON snapshot rebuilt daily. Lankawa reads stats-summary, district-prices, listing-makes, district-velocity, price-index and price-trends, maps district names to Lankawa slugs, and uses the manifest generation time as the observation time. Figures are asking prices for listed vehicles, not confirmed sale prices. If the snapshot cannot be reached the page falls back to the static seed dataset.",
+    metrics: ["vehicle_median_price", "vehicle_listings", "vehicle_price_index"],
+  },
+  {
+    id: "property_modelled",
+    name: "Modelled land price bands",
+    category: "civic",
+    url: "internal://property",
+    cadenceMinutes: 43200,
+    adapter: "seed",
+    description:
+      "Modelled median land price per perch by district, derived from historical listing data rather than a live feed.",
+    methodology:
+      "These are modelled district bands for land price per perch, refreshed manually. They are not live listings and not transaction records, and the property page states that in place of a live badge. Live listing counts are not currently available because the property intelligence service that supplied them is no longer running.",
+    metrics: ["property_median_per_perch"],
   },
   {
     id: "food_platform_api",
