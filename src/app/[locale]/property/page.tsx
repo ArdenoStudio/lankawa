@@ -7,6 +7,8 @@ import {
   formatPropertyPrice,
   getNationalMedianPerPerch,
   getPropertyData,
+  PROPERTY_METHODOLOGY_NOTE,
+  PROPERTY_SOURCE_ID,
 } from "@/lib/property";
 import { getSourceProvenancePath } from "@/lib/sources";
 
@@ -37,6 +39,9 @@ export default async function PropertyPage({
           >
             {snapshot.sourceName}
           </Link>
+        </p>
+        <p className="mt-1 max-w-2xl text-sm text-slate-500">
+          {PROPERTY_METHODOLOGY_NOTE}
         </p>
       </div>
 
@@ -113,7 +118,8 @@ export default async function PropertyPage({
       </section>
 
       <p className="text-sm text-slate-500">
-        {snapshot.sourceId === "propertylk_seed"
+        {snapshot.sourceId === PROPERTY_SOURCE_ID ||
+        snapshot.sourceId === "propertylk_seed"
           ? t("disclaimerSeed")
           : t("disclaimer")}
       </p>

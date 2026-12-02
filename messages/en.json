@@ -48,7 +48,8 @@
     "dataSaver": "Data Saver",
     "dataSaverOn": "On",
     "dataSaverOff": "Off",
-    "dataSaverToggle": "Toggle Data Saver mode"
+    "dataSaverToggle": "Toggle Data Saver mode",
+    "market": "Market"
   },
   "home": {
     "eyebrow": "Sri Lanka's civic platform",
@@ -1187,7 +1188,10 @@
     "sourceCol": "Source",
     "tierCol": "Status",
     "checkedCol": "Last checked",
-    "noteCol": "Note"
+    "noteCol": "Note",
+    "asOf": "As of {date}",
+    "noTimestamp": "Timestamp unavailable",
+    "provenance": "Source"
   },
   "citation": {
     "label": "Citation",
@@ -1741,7 +1745,7 @@
   },
   "vehicles": {
     "title": "Vehicle Market Pulse",
-    "subtitle": "Used vehicle listing medians, popular makes, and district price bands from the AutoLens LK partner API.",
+    "subtitle": "Median asking prices, popular makes and district price bands, rebuilt daily from twelve classified marketplaces.",
     "asOf": "As of {date}",
     "totalListings": "National listings",
     "avgPrice": "Average price",
@@ -2410,5 +2414,32 @@
       "empty": "No comparison data available right now.",
       "worldAvg": "World average {avg} USD/L · Sri Lanka {delta}"
     }
+  },
+  "market": {
+    "title": "Vehicles, land and fuel in one market view",
+    "subtitle": "Asking prices for used vehicles, modelled land bands and the current pump price, district by district, so one number can be read against another.",
+    "vehicleListings": "Used vehicles listed",
+    "vehicleAverage": "Average asking price",
+    "landPerPerch": "Land per perch",
+    "petrol92": "Petrol 92",
+    "asOf": "As of {date}",
+    "modelledBands": "Modelled district bands, not live listings",
+    "unavailable": "Unavailable",
+    "indexPeriod": "Index {value} for {period}",
+    "tableTitle": "District market table",
+    "tableSubtitle": "Median asking price for a used vehicle, the modelled land price per perch, and how many perches one median vehicle would buy at those prices.",
+    "district": "District",
+    "vehicleMedian": "Vehicle median",
+    "listings": "Listings",
+    "perchesPerVehicle": "Perches per vehicle",
+    "sourcesNote": "Vehicle figures from",
+    "goVehicles": "Vehicles",
+    "goProperty": "Property",
+    "goFuel": "Fuel",
+    "indexTitle": "Used vehicle price index",
+    "indexSubtitle": "Asking prices for like-for-like models, measured against a fixed base month so the movement reflects price change and not a change in what is for sale. Asking prices, not confirmed sales.",
+    "indexSeries": "Index",
+    "indexAria": "Used vehicle asking-price index over recent months",
+    "indexBase": "Base period {base} = 100."
   }
 }

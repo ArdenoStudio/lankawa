@@ -11,7 +11,9 @@ import { getFuelHistorySeries, getFuelRevisionSteps } from "@/lib/fuel";
 import { computeFreshnessTier } from "@/lib/freshness";
 import {
   fetchOctanePrices,
+  fuelPriceFreshnessTier,
   pickCpcPrice,
+  type OctanePrice,
 } from "@/lib/integrations/octane";
 import { getSource, getSourceProvenancePath } from "@/lib/sources";
 import type { FreshnessTier } from "@/lib/types";
@@ -49,9 +51,11 @@ async function getCurrentFuelPrices(): Promise<CurrentFuelSnapshot> {
   try {
     const data = await fetchOctanePrices();
     const prices: CurrentFuelPrice[] = [];
+    let firstMatch: OctanePrice | null = null;
     for (const fuelType of FUEL_ORDER) {
       const match = pickCpcPrice(data.prices, fuelType);
       if (match) {
+        firstMatch = firstMatch ?? match;
         prices.push({
           fuelType,
           priceLkr: match.price_lkr,
@@ -59,14 +63,16 @@ async function getCurrentFuelPrices(): Promise<CurrentFuelSnapshot> {
         });
       }
     }
-    if (prices.length === 0) {
+    if (!firstMatch) {
       throw new Error("Octane returned no CPC prices");
     }
-    const observedAt = prices[0].recordedAt;
+    const observedAt = firstMatch.recorded_at;
     return {
       prices,
       observedAt,
-      tier: computeFreshnessTier(observedAt, cadenceMinutes),
+      // Bundled history is honestly "seed", not "down": the feed stopped, the
+      // data did not.
+      tier: fuelPriceFreshnessTier(firstMatch, cadenceMinutes),
       isFallback: false,
     };
   } catch {

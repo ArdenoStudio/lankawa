@@ -48,7 +48,8 @@
     "dataSaver": "Data Saver",
     "dataSaverOn": "On",
     "dataSaverOff": "Off",
-    "dataSaverToggle": "Data Saver mode மாற்று"
+    "dataSaverToggle": "Data Saver mode மாற்று",
+    "market": "சந்தை"
   },
   "home": {
     "eyebrow": "இலங்கையின் சிவில் தளம்",
@@ -1168,7 +1169,10 @@
     "sourceCol": "மூலம்",
     "tierCol": "நிலை",
     "checkedCol": "கடைசி சரிபார்ப்பு",
-    "noteCol": "குறிப்பு"
+    "noteCol": "குறிப்பு",
+    "asOf": "{date} நிலவரப்படி",
+    "noTimestamp": "நேரம் கிடைக்கவில்லை",
+    "provenance": "மூலம்"
   },
   "citation": {
     "label": "மேற்கோள்",
@@ -1722,7 +1726,7 @@
   },
   "vehicles": {
     "title": "Vehicle Market Pulse",
-    "subtitle": "Used vehicle listing medians, popular makes, and district price bands from the AutoLens LK partner API.",
+    "subtitle": "இடைநிலை கோரும் விலை, பிரபல தயாரிப்புகள் மற்றும் மாவட்ட விலைப்பட்டிகள், தினமும் புதுப்பிக்கப்படுகிறது.",
     "asOf": "As of {date}",
     "totalListings": "National listings",
     "avgPrice": "Average price",
@@ -2410,5 +2414,32 @@
       "empty": "தற்போது ஒப்பீட்டுத் தரவு இல்லை.",
       "worldAvg": "உலக சராசரி {avg} USD/L · இலங்கை {delta}"
     }
+  },
+  "market": {
+    "title": "வாகனங்கள், நிலம் மற்றும் எரிபொருள் ஒரே சந்தை பார்வையில்",
+    "subtitle": "பயன்படுத்திய வாகனங்களின் கோரும் விலை, மாதிரி நில விலைப்பட்டிகள் மற்றும் தற்போதைய எரிபொருள் விலை, மாவட்ட வாரியாக.",
+    "vehicleListings": "பட்டியலிடப்பட்ட வாகனங்கள்",
+    "vehicleAverage": "சராசரி கோரும் விலை",
+    "landPerPerch": "ஒரு பெர்ச்சுக்கு நிலம்",
+    "petrol92": "பெட்ரோல் 92",
+    "asOf": "{date} நிலவரப்படி",
+    "modelledBands": "மாதிரி மாவட்ட விலைப்பட்டிகள், நேரடி பட்டியல்கள் அல்ல",
+    "unavailable": "கிடைக்கவில்லை",
+    "indexPeriod": "{period} க்கான குறியீடு {value}",
+    "tableTitle": "மாவட்ட சந்தை அட்டவணை",
+    "tableSubtitle": "பயன்படுத்திய வாகனத்தின் இடைநிலை கோரும் விலை, ஒரு பெர்ச்சுக்கான மாதிரி நில விலை, மற்றும் அந்த விலையில் ஒரு இடைநிலை வாகனத்தால் வாங்கக்கூடிய பெர்ச் எண்ணிக்கை.",
+    "district": "மாவட்டம்",
+    "vehicleMedian": "வாகன இடைநிலை",
+    "listings": "பட்டியல்கள்",
+    "perchesPerVehicle": "வாகனத்திற்கு பெர்ச்",
+    "sourcesNote": "வாகன எண்ணிக்கைகள்",
+    "goVehicles": "வாகனங்கள்",
+    "goProperty": "சொத்து",
+    "goFuel": "எரிபொருள்",
+    "indexTitle": "பயன்படுத்திய வாகன விலைக் குறியீடு",
+    "indexSubtitle": "ஒத்த மாதிரிகளுக்கான கோரும் விலை, நிலையான அடிப்படை மாதத்துடன் ஒப்பிடப்படுகிறது. விற்பனைக்கு உள்ளவை மாறுவதால் ஏற்படும் மாற்றத்தை அல்ல, விலை மாற்றத்தை மட்டும் காட்டுகிறது.",
+    "indexSeries": "குறியீடு",
+    "indexAria": "சமீபத்திய மாதங்களில் பயன்படுத்திய வாகன கோரும் விலைக் குறியீடு",
+    "indexBase": "அடிப்படை காலம் {base} = 100."
   }
 }

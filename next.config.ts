@@ -5,6 +5,9 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Emit .next/standalone so the Dockerfile can run the same build on any
+  // container host. Vercel ignores this and uses its own output.
+  output: "standalone",
   experimental: {
     // Pre-launch F11: serve app/global-not-found.tsx for unmatched routes.
     globalNotFound: true,

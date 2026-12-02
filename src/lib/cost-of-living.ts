@@ -46,10 +46,30 @@ export function getCostOfLivingSnapshot(): CostOfLivingSnapshot {
   return seedSnapshot;
 }
 
+/** Reject after `ms` so a slow fallback chain cannot stall static generation. */
+function withDeadline<T>(promise: Promise<T>, ms: number): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(`budget exceeded after ${ms}ms`)), ms);
+    promise.then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (error) => {
+        clearTimeout(timer);
+        reject(error);
+      },
+    );
+  });
+}
+
+/** The food chain walks up to five upstreams; cap it well under the page budget. */
+const FOOD_INPUT_BUDGET_MS = 8000;
+
 export async function getCostOfLivingData(): Promise<CostOfLivingSnapshot> {
   const [fuelResult, foodResult, propertyResult] = await Promise.allSettled([
     fetchOctanePrices(),
-    getFoodData(),
+    withDeadline(getFoodData(), FOOD_INPUT_BUDGET_MS),
     getPropertyData(),
   ]);
 
@@ -80,7 +100,10 @@ export async function getCostOfLivingData(): Promise<CostOfLivingSnapshot> {
   const propertyBySlug = new Map<string, number>();
   if (propertyResult.status === "fulfilled") {
     const property = propertyResult.value;
-    if (property.sourceId !== "propertylk_seed") {
+    // Only a live partner API counts as a live input; modelled district bands
+    // and seeds are both reported as seed so the page never claims more than
+    // it has.
+    if (property.sourceId.endsWith("_api")) {
       propertyHonesty = "live";
       const colombo =
         property.districts.find((d) => d.slug === "colombo")?.medianPerPerch ?? 1;

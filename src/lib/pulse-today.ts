@@ -5,6 +5,7 @@ export const TODAY_METRIC_IDS = [
   "usd_lkr",
   "fuel_petrol_92",
   "fuel_diesel",
+  "vehicle_colombo_median",
   "weather_colombo",
   "power_status",
   "flood_stations",

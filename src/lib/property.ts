@@ -1,7 +1,18 @@
 import propertyData from "@/data/property-seed.json";
 import type { PropertyDistrictPrice, PropertySnapshot } from "./types";
 
-const snapshot = propertyData as PropertySnapshot;
+export const PROPERTY_SOURCE_ID = "property_modelled";
+export const PROPERTY_SOURCE_NAME = "Modelled district bands";
+export const PROPERTY_METHODOLOGY_NOTE =
+  "Modelled district bands: indicative median land price per perch by district. These are model estimates, not live listings — live listing data is not currently available.";
+
+const seed = propertyData as PropertySnapshot;
+
+const snapshot: PropertySnapshot = {
+  ...seed,
+  sourceId: PROPERTY_SOURCE_ID,
+  sourceName: PROPERTY_SOURCE_NAME,
+};
 
 export function getPropertySnapshot(): PropertySnapshot {
   return snapshot;
